@@ -27,12 +27,15 @@ resource "aws_network_interface" "example" {
 resource "aws_instance" "example" {
   ami           = "ami-0a232144cf20a27a5" 
   instance_type = "t3.nano"
+  # associate_public_ip_address = true
+  # public_ip   = "true"
 
   primary_network_interface {
     network_interface_id = aws_network_interface.example.id
   }
 
-  credit_specification {
-    cpu_credits = "unlimited"
+  tags = {
+    Name = "tf-demo"
   }
+
 }

@@ -12,3 +12,11 @@ provider "aws" {
   region = "us-east-1"
 }
 
+terraform {
+  backend "s3" {
+    bucket = "demo-tf-bucket-99"
+    key    = "path/to/my/key"
+    region = "us-east-1"
+  }
+}
+
