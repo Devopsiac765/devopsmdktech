@@ -1,0 +1,23 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pandacloud-app
+  labels:
+    app: pandacloud-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pandacloud-app
+  template:
+    metadata:
+      labels:
+        app: pandacloud-app
+    spec:
+      containers:
+      - name: pandacloud-container
+        image: deva789/amazon-prime:v1
+        ports:
+        - containerPort: 3000
+...
